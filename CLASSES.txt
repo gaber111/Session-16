@@ -1,0 +1,160 @@
+Task 16 - Lec16 - Bootstrap 6 class names (Front End Course)
+Ahmed Gaber
+
+=== How to read the docs (the lecture's main point) ===
+- موقع البوتستراب مقسّم لـ: Guides — Customize — Layout — Content — Forms — Components — Helpers. — كل قسم جواه توبيكس، والهدف إنك تتعلم تقرا التوبيك وتوصل للحاجة اللي انت عايزها لوحدك.
+- كل مثال في الموقع بنفس النمط: الشكل الجاهز الأول، وتحته كود HTML بتاعه، تاخده كوبي وتشتغل بيه. — مفيش ملف HTML بتنزله من الموقع: انت اللي بتكتب الـ HTML، والموقع بيديك الشكل والكلاس.
+- لو مش فاهم كلاس بيعمل إيه: شيله من الكود واعمل Refresh وشوف إيه اللي اتغير. — دي أسرع طريقة تعرف وظيفة أي كلاس أو خاصية، وبنفس الطريقة تعرف الفرق بين كلاس وكلاس.
+- التنزيل بيتم مرة واحدة: bootstrap.min.css + bootstrap.bundle.min.js، وتتحط في فولدر css وفولدر js. — اللينكات بتتغير مع كل فيرجن، فالأسلم تنزّل الملفات مرة وتحطها في فولدر المكتبات بتاعك.
+- الثيم: data-bs-theme="light" أو "dark" على html أو على أي عنصر لوحده. — لو مكتبتهاش، الصفحة بتاخد ثيم نظام المستخدم. تقدر تقلب جزء معيّن بس (زي الجدول) لوحده.
+- النسخة الحالية: Bootstrap 6 نسخة Alpha 2، وقابلة للتحديث في أي وقت. — وفيها تغييرات جذرية عن 4 و5: أسماء كلاسات جديدة، وألوان بقت theme-*، وشبكة بـ "md:col-6" بالنقطتين.
+- مشكلة الملف المحلي: bootstrap.bundle.min.js المحلي بيطلع Error في الكونسول والكومبو بوكس مش بيفتح. — الحل اللي المحاضر قاله: استخدم نسخة الـ CDN من الـ bundle لحد ما المشكلة تتحل، مش الملف المحلي.
+
+=== الشبكة (Layout) — مراجعة سريعة ===
+container / container-fluid                             حاوية بعرض ثابت بيتغيّر مع كل شاشة / حاوية بعرض 100% من الشاشة
+row                                                     الصف اللي بيتحط جواه الأعمدة
+col / col-12 / col-6 / col-auto                         عمود متساوي العرض / 12 عمود / 6 أعمدة / بعرض محتواه بس
+md:col-6 / lg:col-4 / sm:col-12                         نفس العمود بس يبدأ يشتغل من بريك معيّن وطالع — في 6 البادئة بنقطتين
+g-3 / gx-3 / gy-2 / g-0                                 المسافة بين الأعمدة والصفوف (gutter)
+offset-2 / md:offset-1                                  إزاحة العمود بعدد أعمدة فاضية قبله
+row-cols-2 / row-cols-md-3                              تحديد عدد الأعمدة في الصف من العنصر الأب
+align-items-center / justify-content-between            محاذاة الأعمدة رأسيًا / توزيعها أفقيًا
+
+=== الجدول (Tables) ===
+table                                                   الأساس: يظبط الجدول — عرض 100%، بورد من تحت، بادينج، فونت، ولون حسب الثيم
+table-striped                                           صفوف مخططة: صف فاتح وصف غامق بالتبادل
+table-striped-columns                                   نفس الفكرة بس على الأعمدة بدل الصفوف
+table-hover                                             لون للصف اللي الماوس واقف عليه
+table-active                                            يعلّم صف أو خلية إنها المفعّلة/المحددة
+table-bordered                                          حدود على كل خلية من كل النواحي
+table-borderless                                        يشيل الحدود خالص (الجدول من غير خطوط)
+table-sm                                                حجم صغير: بادينج أقل، فالجدول يبقى مضغوط
+table-group-divider                                     خط فاصل تحت رأس الجدول (بين thead و tbody)
+table-card                                              الجدول بشكل كارت: حدود + حواف مدورة + overflow مخفي، من غير ما تعمله كارت
+table-stacked                                           على الشاشات الصغيرة بيحوّل كل صف لبلوك رأسي: أول خلية عنوان وباقي الخلايا اسم وقيمة
+table-responsive                                        يحط الجدول في سكرول لوحده لما يزيد عن الشاشة، بدل ما يبوّظ الصفحة
+caption-top                                             كابشن الجدول فوقه بدل ما يكون تحته
+align-middle / align-top / align-bottom                 محاذاة رأسية لخلايا الجدول (وسط / فوق / تحت)
+theme-primary … theme-secondary                         تلوين صف أو خلية أو الجدول كله بلون ثيم (برايمري، أكسنت، ساكسيس، دينجر، ورنينج، إنفو، إنفرس، سكندري)
+data-bs-theme="dark" على الجدول                         يقلب الجدول دارك لوحده جوه صفحة لايت، أو العكس
+border / border-primary / rounded / overflow-hidden / mb-0 الحاجات اللي بتتجمع مع بعضها لعمل جدول بشكل كارت
+
+=== المحتوى: التايبوجرافي (Typography) ===
+h1 … h6 (كالكلاسات)                                     تحط على برجراف أو span فياخد شكل العنوان h1 لحد h6 من غير ما تغيّر الوسم
+fs-xs / fs-sm / fs-md / fs-lg / fs-xl / fs-2xl … fs-6xl أحجام خط متجاوبة بـ clamp() — جديدة في 6
+text-xs / text-sm / text-md / text-lg / text-xl / text-2xl … text-6xl حجم نص + line-height مع بعض
+mark                                                    تظليل النص (زي وسم mark)
+small                                                   خط صغير (زي وسم small)
+text-decoration-underline                               يسطّر النص
+text-decoration-line-through                            يشطب على النص
+text-decoration-none                                    يشيل أي تسطير (مفيد مع اللينكات)
+fw-bold / fw-semibold / fw-medium / fw-normal / fw-light / fw-bolder / fw-lighter وزن الخط (تخانة الحروف)
+fst-italic / fst-normal                                 مائل / عادي
+lh-1 / lh-sm / lh-md / lh-lg                            ارتفاع السطر
+text-start / text-center / text-end                     محاذاة النص: بداية / وسط / نهاية
+text-uppercase / text-lowercase / text-capitalize       تحويل حالة الحروف
+text-wrap / text-nowrap / text-balance / text-pretty / text-truncate / text-break التحكم في التفاف النص والقص
+initialism                                              اختصار بخط أصغر شوية (مع abbr)
+blockquote / blockquote-footer                          اقتباس جاهز + سطر المصدر بتاعه
+list-unstyled / list-inline / list-inline-item          قائمة بدون نقاط / قائمة أفقية / عنصر جواها
+align-middle / align-top / align-bottom / align-text-top / align-text-bottom محاذاة رأسية للنص والعناصر
+
+=== المحتوى: الصور والفيجورز ===
+img-fluid                                               صورة متجاوبة: max-width 100% وارتفاع تلقائي
+img-thumbnail                                           إطار رقيق + بوردر راديوس + بادينج (شكل صورة مصغّرة)
+rounded / rounded-1 … rounded-9 / rounded-circle / rounded-pill تدوير الحواف بدرجات، أو دايرة كاملة
+float-start / float-end                                 تعويم الصورة بداية السطر أو نهايته (بدل right/left)
+mx-auto + d-block                                       توسيط الصورة في النص (لازم الاتنين مع بعض)
+object-fit-cover / contain / fill / scale / none        طريقة ملء الصورة للمساحة بتاعتها
+figure / figure-caption                                 حاوية الصورة + كابشن تحتها بشكل منسّق
+
+=== الفورم: الأساسيات ===
+form-control                                            أهم كلاس في الفورم: يظبط input و textarea و select — عرض 100%، بورد، راديوس، بادينج، فونت، وفوكس ستيت
+form-control-sm / form-control-lg                       حجم صغير / كبير للحقل (الافتراضي 16px)
+form-control-plaintext                                  الحقل يبان كنص عادي من غير إطار ولا خلفية (للعرض بس)
+form-control-color                                      حقل اختيار لون (input type=color)
+form-control-caret                                      سهم القائمة المنسدلة في الـ select
+form-label                                              ستايل الليبل اللي فوق الحقل
+form-text                                               نص مساعد صغير تحت الحقل (شرح أو تحذير)
+form-field                                              يلف الليبل والحقل والرسائل في عمود منسّق — ده اللي بينظّم المسافات والأبعاد
+form-field-card                                         شكل كارت للحقل كله (بورد + راديوس + خلفية)
+form-field-content                                      المحتوى الداخلي جوه كارت الحقل
+form-group                                              تجميع كذا حقل مع بعض (زي form-field في الفكرة)
+form-ghost                                              حقل شفاف من غير خلفية ولا حدود ظاهرة (شكله هادي)
+form-floating / form-floating-always                    الليبل جوّه الحقل، ولما تكتب أو تقف عليه بيطلع فوق — وalways بيفضل مرفوع
+form-adorn / form-adorn-text / form-adorn-icon / form-adorn-end أيقونة أو نص جوّه الحقل نفسه (ادورن) — وend بيحطها في الآخر
+
+=== الفورم: التشيك والرينج والإدخال المركّب ===
+check / check-sm / check-lg                             تشيك بوكس بشكل البوتستراب (بالأحجام)
+radio / radio-sm / radio-lg                             راديو بشكل البوتستراب (اختيار واحد)
+switch / switch-sm / switch-lg                          سويتش تشغيل/إيقاف (بدل التشيك العادي)
+form-range / form-range-input                           سلايدر (input type=range) بشكل موحّد على كل المتصفحات
+form-range-bubble / form-range-ticks / form-range-tick / form-range-tick-label بالون القيمة فوق السلايدر + علامات التدريج والليبل بتاعها
+input-group / input-group-text / input-group-btn        تجميع حقل مع نص أو أيقونة أو زرار في سطر واحد
+input-group-sm / input-group-lg                         حجم المجموعة صغير / كبير
+input-group-ignore                                      يستثني عنصر من تنسيق المجموعة (مثلاً زرار مش عايزه ياخد نفس الستايل)
+combobox-control / combobox-input / combobox-toggle / combobox-value / combobox-caret الكومبو بوكس: حقل + زرار بيفتح قائمة اختيارات
+menu / menu-item / menu-divider / menu-toggle-split     القائمة المنسدلة بتاعت الكومبو بوكس وعناصرها
+data-bs-toggle                                          أي كلاس بيبدأ بـ data-bs معناها إن فيه JavaScript شغال ورا العنصر (يفتح/يقفل)
+data-bs-theme                                           الثيم على العنصر أو الصفحة (light / dark)
+
+=== الفورم: OTP وقوة الباسورد والديت بيكر ===
+otp / otp-input                                         حقل كود تحقق (OTP) متقطّع لخانات — كلاس جديد في 6
+otp-connected                                           الخانات متصلة ببعضها بشكل واحد بدل خانات منفصلة
+otp-slots / otp-slot / otp-separator                    الخانات نفسها والفاصل بينها (الجافاسكريبت هو اللي بيولّدها)
+data-bs-otp / data-bs-length / data-bs-groups / data-bs-type / data-bs-mask / data-bs-separator إعدادات الكود: عدد الخانات، التقسيم، نوع الكود، الإخفاء، الفاصل
+strength / strength-bar / strength-segment / strength-text مؤشر قوة الباسورد: الشريط والشرائح والنص (ضعيف/متوسط/قوي)
+data-bs-strength / data-bs-input / data-bs-min-length   تشغيل المؤشر وربطه بالحقل وأقل طول مقبول
+data-bs-toggle="datepicker"                             يحوّل الحقل لديت بيكر (تقويم) — المكوّن بيشتغل بالجافاسكريبت
+data-bs-date-format / data-bs-date-min / data-bs-date-max / data-bs-locale شكل التاريخ، أقل وأكبر تاريخ، ولغة التقويم
+data-bs-selection-mode / data-bs-placement              اختيار يوم واحد أو مدى (من/إلى)، ومكان فتح التقويم
+form-adorn + bi                                         أيقونة التقويم اللي بتتحط جوّه الحقل (bi = Bootstrap Icons، والأيقونات في محاضرة تانية)
+
+=== الفورم: الفاليديشن (التحقق) ===
+data-bs-validate                                        بيتحط على form عشان يفعّل ستايل الفاليديشن — من غيره مفيش رسائل ولا ألوان
+is-valid                                                الحقل سليم: بورد أخضر + أيقونة صح
+is-invalid                                              الحقل غلط: بورد أحمر + أيقونة خطأ
+valid-feedback / invalid-feedback                       الرسالة اللي بتظهر تحت الحقل في الحالتين
+valid-tooltip / invalid-tooltip                         نفس الرسالة بس بشكل tooltip فوق الحقل
+disabled / readonly (attributes)                        تعطيل الحقل خالص، أو منع التعديل مع بقاء القيمة
+required / pattern / minlength (attributes)             شروط HTML اللي الفاليديشن بيبني عليها
+
+=== الفورم: اللّاي أوت (ترتيب الحقول) ===
+row / col-12 / col / md:col-6 / sm:col-4                شبكة الفورم: صف وأعمدة بنفس نظام الجريد وبنفس البريكات
+g-3 / gx-3 / gy-2                                       المسافات بين أعمدة وصفوف الفورم (gutter)
+col-form-label                                          ليبل بيقف جنب الحقل في الفورم الأفقي ويتساوى مع ارتفاعه
+col-form-label-sm / col-form-label-lg                   نفس الليبل بحجم صغير / كبير
+col-auto                                                عمود بعرض محتواه بس (زي زرار جنب حقل)
+offset-2 / sm:offset-2                                  إزاحة العمود بعدد أعمدة فاضية قبله
+row-cols-auto / row-cols-2                              تحديد عدد الأعمدة في الصف من الأب بدل كل عمود لوحده
+
+=== الألوان والثيم ===
+data-bs-theme="light" / "dark"                          ثيم الصفحة أو العنصر: لايت أو دارك، ومن غير ما تحدد بيمشي على نظام المستخدم
+أسماء الثيمات                                           primary (أزرق) — accent (بنفسجي، جديد في 6) — success (أخضر) — danger (أحمر) — warning (أصفر) — info (سماوي) — inverse — secondary (رمادي)
+theme-*                                                 تلوين مكوّن بلون ثيم: theme-primary على جدول أو صف أو تشيك أو زرار
+bg-primary / bg-success / bg-danger …                   لون الخلفية
+bg-subtle-* / bg-muted-*                                درجات هادية من نفس اللون (فاتحة / باهتة)
+fg-primary / fg-body / fg-emphasis-*                    لون النص في 6 بقى fg-* مش text-* (text-* بقت للتايبوجرافي)
+border-primary / border-subtle-*                        لون الحدود ودرجاتها
+bg-opacity-10 … bg-opacity-100 / border-opacity-*       شفافية الخلفية والحدود
+bg-body / bg-transparent / bg-gradient                  خلفية الصفحة / شفافة / تدرّج
+--bs-*                                                  متغيرات CSS بتاعة الثيم (زي --bs-primary) تعدّل بيها القيم من غير Sass
+btn-solid theme-primary / btn-outline theme-secondary   شكل الأزرار الجديد في 6 (الزرار بالتفصيل في محاضرة الكومبوننت)
+
+=== يوتيليتيز اتقالت في المحاضرة ===
+overflow-auto / overflow-hidden / overflow-scroll / overflow-visible التحكم في المحتوى الزيادة: سكرول أو مخفي أو ظاهر
+overflow-x-* / overflow-y-*                             نفس الفكرة على محور واحد بس
+position-relative / position-absolute / position-sticky / position-fixed البوزيشن — استخدمناه في الأيقونة جوّه الحقل
+float-start / float-end / float-none                    تعويم يمين/شمال (بدل right/left)
+ms-* / me-* / ps-* / pe-*                               margin/padding من البداية أو النهاية — ms يعني margin-start (شمال في العربي والإنجليزي LTR)
+m-* / mt-* / mb-* / mx-auto / my-auto                   مسافات خارجية وبتوسّط العنصر أفقيًا
+p-* / pt-* / pb-* / px-* / py-*                         مسافات داخلية
+gap-0 … gap-12                                          مسافة بين عناصر flex أو grid
+d-flex / d-block / d-grid / d-none / d-inline-block     الـ display
+justify-content-center / justify-content-between / align-items-center / align-self-* / justify-self-* محاذاة عناصر flex و grid
+vstack / flex-grow-1 / flex-fill / flex-column          ترتيب رأسي وتوزيع المساحة بين العناصر
+grid / grid-cols-1 / g-col-6 / g-start-2                شبكة CSS الجديدة في 6 (grid + g-col)
+visually-hidden                                         يخفي العنصر بصريًا ويسيبه لقارئ الشاشة (أكسسبيليتي)
+w-100 / h-100                                           عرض كامل / ارتفاع كامل
+rounded-3 / border / border-0 / shadow-sm               حواف وحدود وظل سريع
+
